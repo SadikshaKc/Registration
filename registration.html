@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: rgb(208, 229, 238);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            display: flex;
+            max-width: 800px;
+            width: 100%;
+            min-height: 500px;
+        }
+
+        .form-section {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-section {
+            flex: 1;
+            background: linear-gradient(135deg, #8b7cf6 0%, #a78bfa 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 40px;
+        }
+
+        .form-title {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #0e0d0d;
+            margin: 0px 50px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px 45px 15px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: #8b7cf6;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(139, 124, 246, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 18px;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #8b7cf6 0%, #a78bfa 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .register-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 124, 246, 0.3);
+            
+            color: #000;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: black;
+            font-size: 15px;
+        }
+
+        .social-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 20px;
+            text-decoration: none;
+            color: #666;
+        }
+
+        .social-btn:hover {
+            border-color: #8b7cf6;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .welcome-title {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .welcome-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .login-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-btn:hover {
+            background: white;
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+            color: black;
+        }
+
+   
+        .user-icon::before {
+            content: "👤";
+        }
+
+        .email-icon::before {
+            content: "✉️";
+        }
+
+        .password-icon::before {
+            content: "🔒";
+        }
+
+        .google-icon::before {
+            content: "G";
+            font-weight: bold;
+            color: #4285F4;
+        }
+
+        .facebook-icon::before {
+            content: "f";
+            font-weight: bold;
+            color: #1877F2;
+            font-family: Arial, sans-serif;
+        }
+
+        .github-icon::before {
+            content: "⚫";
+            color: #333;
+        }
+
+        .linkedin-icon::before {
+            content: "in";
+            font-weight: bold;
+            color: #0077B5;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                max-width: 400px;
+            }
+            
+            .form-section,
+            .welcome-section {
+                padding: 30px;
+            }
+            
+            .welcome-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-section">
+            <h2 class="form-title">Registration</h2>
+            
+            <form>
+                <div class="input-group">
+                    <input type="text" class="input-field" placeholder="codingstella" required>
+                    <span class="input-icon user-icon"></span>
+                </div>
+                
+                <div class="input-group">
+                    <input type="email" class="input-field" placeholder="codingstella@gmail.com" required>
+                    <span class="input-icon email-icon"></span>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" class="input-field" placeholder="••••••••••" required>
+                    <span class="input-icon password-icon"></span>
+                </div>
+                
+                <button type="submit" class="register-btn">Register</button>
+            </form>
+            
+            <div class="divider">or register with social platforms</div>
+            
+            <div class="social-buttons">
+                <a href="#" class="social-btn google-icon"></a>
+                <a href="#" class="social-btn facebook-icon"></a>
+                <a href="#" class="social-btn github-icon"></a>
+                <a href="#" class="social-btn linkedin-icon"></a>
+            </div>
+        </div>
+        
+        <div class="welcome-section">
+            <h1 class="welcome-title">Welcome Back!</h1>
+            <p class="welcome-subtitle">Already have an account?</p>
+            <button class="login-btn">Login</button>
+        </div>
+    </div>
+</body>
+</html>
